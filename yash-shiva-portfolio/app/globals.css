@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+
+  --color-bg: #f3f7fc;
+  --color-surface: #ffffff;
+  --color-subtle: #e8f0fa;
+  --color-line: #dbe6f3;
+  --color-line-strong: #c2d4eb;
+  --color-ink: #0b1526;
+  --color-body: #334155;
+  --color-muted: #64748b;
+  --color-accent: #2563eb;
+  --color-accent-soft: #eff6ff;
+  --color-ok: #15803d;
+  --color-ok-soft: #f0fdf4;
+  --color-err: #b91c1c;
+  --color-err-soft: #fef2f2;
+  --color-warn: #b45309;
+}
+
+html { background: var(--color-bg); }
+body { background: var(--color-bg); color: var(--color-ink); }
+::selection { background: #cfe2ff; }
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(37 99 235 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(37 99 235 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.fade-mask { mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease;
+}
+.link-underline:hover { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
